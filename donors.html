@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>সকল নিবন্ধিত ডোনার | JD Blood Bank</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🩸</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="all-donors">
+
+    <header class="navbar">
+        <div class="container nav-wrap">
+            <a href="index.html" class="logo">
+                <span class="logo-badge">🩸</span>
+                <span>JD <strong>Blood Bank</strong></span>
+            </a>
+            <nav class="nav-links" id="navLinks">
+                <a href="index.html" onclick="closeMobileMenu()">হোম</a>
+                <a href="index.html#groups-section" onclick="closeMobileMenu()">গ্রুপ ভিত্তিক ডোনার</a>
+                <a href="donors.html" onclick="closeMobileMenu()">সকল ডোনার</a>
+                <a href="register.html" class="nav-cta">ডোনার হোন</a>
+            </nav>
+            <button class="menu-toggle" aria-label="মেনু" onclick="toggleMenu()">☰</button>
+        </div>
+    </header>
+
+    <section class="section">
+        <div class="container">
+            <a href="index.html" class="back-btn">← মূল পেইজে ফিরে যান</a>
+
+            <div class="section-head fade-up">
+                <span class="section-tag">সম্পূর্ণ ডোনার তালিকা</span>
+                <h2>যাত্রাবাড়ী ও ডেমরার সকল নিবন্ধিত রক্তদাতা</h2>
+                <p>এখানে সকল নিবন্ধিত রক্তদাতার তালিকা দেখা যাচ্ছে। গ্রুপ, থানা বা মহল্লা দিয়ে ফিল্টার করে খুঁজে নিতে পারেন।</p>
+            </div>
+
+            <div class="filter-box fade-up">
+                <div class="filter-grid">
+                    <div class="form-group">
+                        <label for="filterBlood">রক্তের গ্রুপ</label>
+                        <select id="filterBlood">
+                            <option value="all">সকল গ্রুপ (৮টি)</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="filterUpazila">থানা / এলাকা</label>
+                        <select id="filterUpazila">
+                            <option value="all">যাত্রাবাড়ী ও ডেমরা (উভয়)</option>
+                            <option value="যাত্রাবাড়ী">যাত্রাবাড়ী</option>
+                            <option value="ডেমরা">ডেমরা</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="filterAddress">মহল্লা বা ঠিকানা</label>
+                        <input type="text" id="filterAddress" placeholder="যেমন: মাতুয়াইল, শনির আখড়া, স্টাফ কোয়ার্টার">
+                    </div>
+
+                    <div class="form-group filter-btn-group">
+                        <button type="button" class="btn btn-primary full-btn" onclick="applyFilters()">খুঁজুন</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="disclaimer-banner">
+                <span class="info-icon">ℹ️</span>
+                <p>
+                    <strong>গুরুত্বপূর্ণ তথ্য:</strong> তালিকায় ডোনারের তথ্য থাকলেই যে তিনি এই মুহূর্তে রক্ত দিতে প্রস্তুত, বিষয়টি এমন নয়। তাই কল করে ডোনারের সাথে কথা বলে জেনে নিন তিনি এখন রক্ত দিতে পারবেন কি না।
+                </p>
+            </div>
+
+            <div class="list-header">
+                <h3 id="resultHeading">নিবন্ধিত রক্তদাতা (০ জন)</h3>
+                <button type="button" class="btn-reset" onclick="resetFilters()">সব ডোনার দেখুন</button>
+            </div>
+
+            <div id="donorGrid" class="donor-grid">
+                <div class="loading-box">ডোনারদের তথ্য লোড হচ্ছে, অনুগ্রহ করে অপেক্ষা করুন...</div>
+            </div>
+        </div>
+    </section>
+
+    <div id="donorModal" class="modal" onclick="closeModalOutside(event)">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal()">×</button>
+            <div class="modal-top">
+                <span id="modalBlood" class="blood-badge large">O+</span>
+                <div>
+                    <h3 id="modalName">ডোনারের নাম</h3>
+                    <p id="modalUpazilaArea" class="modal-sub"></p>
+                </div>
+            </div>
+
+            <div class="modal-details">
+                <div class="detail-row">
+                    <span>মোবাইল নম্বর</span>
+                    <strong id="modalPhone"></strong>
+                </div>
+                <div class="detail-row">
+                    <span>জেন্ডার</span>
+                    <strong id="modalGender"></strong>
+                </div>
+                <div class="detail-row">
+                    <span>থানা / এলাকা</span>
+                    <strong id="modalUpazila"></strong>
+                </div>
+                <div class="detail-row">
+                    <span>বর্তমান ঠিকানা</span>
+                    <strong id="modalPresent"></strong>
+                </div>
+                <div class="detail-row">
+                    <span>স্থায়ী ঠিকানা</span>
+                    <strong id="modalPermanent"></strong>
+                </div>
+                <div class="detail-row">
+                    <span>রক্তদানের সময়</span>
+                    <strong id="modalAvailability"></strong>
+                </div>
+            </div>
+
+            <div class="modal-note">
+                ℹ️ ডোনারের তথ্য সম্মান ও গোপনীয়তার সাথে ব্যবহার করুন। রক্তদানের আগে ফোনে কথা বলে সম্মতি ও সুস্থতা জেনে নিন।
+            </div>
+
+            <div class="modal-actions">
+                <a id="modalCallBtn" href="#" class="btn btn-primary">📞 এখনই কল করুন</a>
+                <button type="button" class="btn btn-outline-dark" onclick="closeModal()">বন্ধ করুন</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-bottom">
+            <p>© ২০২৬ JD Blood Bank (যাত্রাবাড়ী ও ডেমরা) || সর্বস্বত্ব সংরক্ষিত। Developed by Zahidul Islam</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

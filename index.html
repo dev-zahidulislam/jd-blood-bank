@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JD Blood Bank | যাত্রাবাড়ী ও ডেমরার রক্তদাতা নেটওয়ার্ক</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🩸</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+
+    <!-- নেভিগেশন বার -->
+    <header class="navbar" id="navbar">
+        <div class="container nav-wrap">
+            <a href="index.html" class="logo">
+                <span class="logo-badge pulse-soft">🩸</span>
+                <span>JD <strong>Blood Bank</strong></span>
+            </a>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="#top" onclick="closeMobileMenu()">হোম</a>
+                <a href="#groups-section" onclick="closeMobileMenu()">ডোনার খুঁজুন</a>
+                <a href="#how-it-works" onclick="closeMobileMenu()">নিয়মাবলী</a>
+                <a href="#safety-section" onclick="closeMobileMenu()">সতর্কতা</a>
+                <a href="register.html" class="nav-cta">ডোনার হোন</a>
+            </nav>
+
+            <button class="menu-toggle" aria-label="মেনু" onclick="toggleMenu()">☰</button>
+        </div>
+    </header>
+
+    <!-- হিরো সেকশন -->
+    <section class="hero">
+        <div class="hero-glow"></div>
+        <div class="container hero-grid">
+            <div class="hero-content fade-up">
+                <span class="area-pill">📍 যাত্রাবাড়ী ও ডেমরা স্বেচ্ছাসেবী নেটওয়ার্ক</span>
+                <h1>জরুরি প্রয়োজনে পাশে থাকুন <span>এলাকার রক্তদাতা</span> হিসেবে</h1>
+                <p class="hero-desc">
+                    <strong>JD Blood Bank</strong> হলো যাত্রাবাড়ী ও ডেমরা এলাকার মানুষের জন্য একটি নির্ভরযোগ্য রক্তদাতা সংযোগ প্ল্যাটফর্ম। নিচের লাইভ পরিসংখ্যান থেকে প্রয়োজনীয় রক্তের গ্রুপে ক্লিক করে সেই গ্রুপের ডোনার খুঁজে নিন অথবা স্বেচ্ছায় ডোনার হিসেবে যুক্ত হোন।
+                </p>
+                <div class="hero-actions">
+                    <a href="#groups-section" class="btn btn-primary">🔎 ডোনার খুঁজুন</a>
+                    <a href="register.html" class="btn btn-outline">🩸 ডোনার হোন</a>
+                </div>
+            </div>
+
+            <div class="hero-stats-card fade-up">
+                <div class="total-donor-box">
+                    <div class="stat-top-row">
+                        <span class="stat-label">মোট নিবন্ধিত স্বেচ্ছাসেবী ডোনার</span>
+                        <span class="live-dot" title="লাইভ ডাটা"></span>
+                    </div>
+                    <h2 id="totalDonorsCount">০ জন</h2>
+                </div>
+
+                <div class="area-stats-grid">
+                    <div class="area-stat-item">
+                        <span class="area-name">যাত্রাবাড়ী</span>
+                        <strong id="jatrabariCount">০ জন ডোনার</strong>
+                    </div>
+                    <div class="area-stat-item">
+                        <span class="area-name">ডেমরা</span>
+                        <strong id="demraCount">০ জন ডোনার</strong>
+                    </div>
+                </div>
+
+                <p class="stat-note">
+                    যাত্রাবাড়ী ও ডেমরা থানার নিবন্ধিত ডোনারদের লাইভ পরিসংখ্যান এখানে দেখানো হয়।
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ব্লাড গ্রুপ ভিত্তিক লাইভ পরিসংখ্যান ও ডোনার খোঁজার সেকশন -->
+    <section id="groups-section" class="section bg-soft">
+        <div class="container">
+            <div class="section-head center fade-up">
+                <span class="section-tag">লাইভ পরিসংখ্যান • ডোনার খুঁজুন</span>
+                <h2>কোন ব্লাড গ্রুপের কতজন ডোনার আছেন</h2>
+                <p>আপনার যে রক্তের গ্রুপ দরকার, সেই গ্রুপের কার্ডে ক্লিক করুন। আলাদা পেইজে সেই গ্রুপের সকল ডোনারের তালিকা খুলে যাবে—সেখান থেকে ডোনার খুঁজে নিন।</p>
+            </div>
+
+            <div id="bloodGroupGrid" class="blood-grid"></div>
+        </div>
+    </section>
+
+    <!-- নিয়মাবলী -->
+    <section id="how-it-works" class="section">
+        <div class="container">
+            <div class="section-head center fade-up">
+                <span class="section-tag">নিয়মাবলী</span>
+                <h2>সহজ ৩টি ধাপে ডোনার খুঁজুন</h2>
+                <p>জরুরি মুহূর্তে দ্রুত ও নির্ভুলভাবে রক্তদাতার সাথে যোগাযোগ করার নিয়ম নিচে দেওয়া হলো।</p>
+            </div>
+
+            <div class="steps-grid">
+                <div class="step-card fade-up">
+                    <div class="step-num">১</div>
+                    <h3>গ্রুপ নির্বাচন করুন</h3>
+                    <p>লাইভ পরিসংখ্যান থেকে প্রয়োজনীয় রক্তের গ্রুপে ক্লিক করে সেই গ্রুপের পেইজে যান।</p>
+                </div>
+
+                <div class="step-card fade-up">
+                    <div class="step-num">২</div>
+                    <h3>বিস্তারিত দেখে কল করুন</h3>
+                    <p>ডোনারের কার্ডে ক্লিক করে এলাকা, ঠিকানা ও সময় দেখুন এবং সরাসরি ফোনে কথা বলে নিশ্চিত হোন।</p>
+                </div>
+
+                <div class="step-card fade-up">
+                    <div class="step-num">৩</div>
+                    <h3>নিজেও ডোনার হোন</h3>
+                    <p>যাত্রাবাড়ী বা ডেমরার বাসিন্দা হলে নিবন্ধন পেইজে গিয়ে সঠিক তথ্য দিন। এক নম্বরে একবারই নিবন্ধন করা যাবে।</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- সতর্কতা ও নিরাপত্তা নির্দেশনা -->
+    <section id="safety-section" class="section bg-soft">
+        <div class="container">
+            <div class="safety-box fade-up">
+                <h3>⚠️ সতর্কতা ও মানবিক নির্দেশনা</h3>
+                <ul>
+                    <li>রক্তদান সম্পূর্ণ স্বেচ্ছাসেবী ও বিনামূল্যের সেবা। কেউ রক্তের বিনিময়ে টাকা বা অগ্রিম খরচ চাইলে লেনদেন করবেন না।</li>
+                    <li>তালিকায় তথ্য থাকা মানেই ডোনার তাৎক্ষণিক রক্ত দিতে সক্ষম নন; তিনি অসুস্থ থাকতে পারেন বা সম্প্রতি রক্ত দিয়ে থাকতে পারেন। অবশ্যই ফোনে কথা বলে বর্তমান অবস্থা জেনে নিন।</li>
+                    <li>হাসপাতালের চিকিৎসকের পরামর্শ অনুযায়ী রক্তের গ্রুপ ক্রস-ম্যাচিং করে রক্ত গ্রহণ করুন।</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- কল টু অ্যাকশন -->
+    <section class="cta-section">
+        <div class="container cta-wrap fade-up">
+            <div>
+                <h2>আপনিও কি যাত্রাবাড়ী বা ডেমরার বাসিন্দা?</h2>
+                <p>আপনার এক ব্যাগ রক্ত বাঁচাতে পারে জরুরি প্রয়োজনে থাকা কারও জীবন। আজই স্বেচ্ছাসেবী ডোনার হিসেবে যুক্ত হোন।</p>
+            </div>
+            <a href="register.html" class="btn btn-light">নিবন্ধন পেইজে যান →</a>
+        </div>
+    </section>
+
+    <!-- ফুটার -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div>
+                <h3>🩸 JD Blood Bank</h3>
+                <p>যাত্রাবাড়ী ও ডেমরা এলাকার মানুষের জন্য একটি স্বেচ্ছাসেবী রক্তদাতা নেটওয়ার্ক। এক ফোঁটা রক্তে বাঁচুক জীবন।</p>
+            </div>
+            <div>
+                <h4>প্রয়োজনীয় লিংক</h4>
+                <a href="#top">হোম</a>
+                <a href="#groups-section">ডোনার খুঁজুন</a>
+                <a href="#how-it-works">নিয়মাবলী</a>
+                <a href="#safety-section">সতর্কতা</a>
+                <a href="register.html">ডোনার হোন</a>
+            </div>
+            <div>
+                <h4>এলাকা ও পরিচালনা</h4>
+                <p>সেবা এলাকা: যাত্রাবাড়ী ও ডেমরা, ঢাকা।</p>
+                <p>তথ্য হালনাগাদ বা মুছতে অ্যাডমিনের সাথে যোগাযোগ করুন।</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© ২০২৬ JD Blood Bank (যাত্রাবাড়ী ও ডেমরা) || সর্বস্বত্ব সংরক্ষিত। Developed by Zahidul Islam</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

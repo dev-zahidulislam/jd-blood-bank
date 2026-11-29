@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ডোনার নিবন্ধন | JD Blood Bank</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🩸</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar" id="navbar">
+        <div class="container nav-wrap">
+            <a href="index.html" class="logo">
+                <span class="logo-badge pulse-soft">🩸</span>
+                <span>JD <strong>Blood Bank</strong></span>
+            </a>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="index.html" onclick="closeMobileMenu()">হোম</a>
+                <a href="index.html#groups-section" onclick="closeMobileMenu()">ডোনার খুঁজুন</a>
+                <a href="index.html#how-it-works" onclick="closeMobileMenu()">নিয়মাবলী</a>
+                <a href="index.html#safety-section" onclick="closeMobileMenu()">সতর্কতা</a>
+                <a href="register.html" class="nav-cta">ডোনার হোন</a>
+            </nav>
+
+            <button class="menu-toggle" aria-label="মেনু" onclick="toggleMenu()">☰</button>
+        </div>
+    </header>
+
+    <section class="section page-bg">
+        <div class="container">
+            <div class="form-wrapper">
+                <a href="index.html" class="back-btn">← মূল পেইজে ফিরে যান</a>
+
+                <div class="form-card fade-up">
+                    <span class="area-pill">📍 যাত্রাবাড়ী ও ডেমরা স্বেচ্ছাসেবী নেটওয়ার্ক</span>
+                    <h2>ডোনার হিসেবে নিবন্ধন করুন</h2>
+                    <p class="form-sub">আপনি যাত্রাবাড়ী বা ডেমরা এলাকার বাসিন্দা হলে নিচের সঠিক তথ্য দিয়ে যুক্ত হোন। এক মোবাইল নম্বরে একবারই নিবন্ধন করা যাবে।</p>
+
+                    <form id="registerForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name">পূর্ণ নাম *</label>
+                                <input type="text" id="name" required placeholder="আপনার পূর্ণ নাম লিখুন">
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">মোবাইল নম্বর *</label>
+                                <input type="tel" id="phone" required placeholder="01XXXXXXXXX">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="blood">রক্তের গ্রুপ *</label>
+                                <select id="blood" required>
+                                    <option value="">নির্বাচন করুন</option>
+                                    <option value="A+">A+</option>
+                                    <option value="A-">A-</option>
+                                    <option value="B+">B+</option>
+                                    <option value="B-">B-</option>
+                                    <option value="O+">O+</option>
+                                    <option value="O-">O-</option>
+                                    <option value="AB+">AB+</option>
+                                    <option value="AB-">AB-</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="gender">জেন্ডার *</label>
+                                <select id="gender" required>
+                                    <option value="">নির্বাচন করুন</option>
+                                    <option value="পুরুষ">পুরুষ</option>
+                                    <option value="নারী">নারী</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="upazila">থানা / এলাকা (যাত্রাবাড়ী বা ডেমরা) *</label>
+                            <select id="upazila" required>
+                                <option value="">নির্বাচন করুন</option>
+                                <option value="যাত্রাবাড়ী">যাত্রাবাড়ী</option>
+                                <option value="ডেমরা">ডেমরা</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="permanentAddress">স্থায়ী ঠিকানা *</label>
+                            <input type="text" id="permanentAddress" required placeholder="গ্রাম / ওয়ার্ড / ইউনিয়ন / জেলা">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="presentAddress">বর্তমান ঠিকানা (যাত্রাবাড়ী বা ডেমরার মহল্লা) *</label>
+                            <input type="text" id="presentAddress" required placeholder="যেমন: মাতুয়াইল, শনির আখড়া, স্টাফ কোয়ার্টার">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="availability">কোন সময়ে রক্ত দিতে পারবেন? *</label>
+                            <input type="text" id="availability" required placeholder="যেমন: যেকোনো সময় / ছুটির দিন / বিকেলের পর">
+                        </div>
+
+                        <label class="consent-check">
+                            <input type="checkbox" id="consent" required>
+                            <span>আমি স্বেচ্ছায় রক্তদানের উদ্দেশ্যে আমার সঠিক তথ্য প্রদান করছি এবং JD Blood Bank-এর তালিকায় তা প্রকাশে সম্মতি দিচ্ছি।</span>
+                        </label>
+
+                        <button type="submit" id="submitBtn" class="btn btn-primary full-btn">নিবন্ধন সম্পন্ন করুন</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-bottom">
+            <p>© ২০২৬ JD Blood Bank (যাত্রাবাড়ী ও ডেমরা) || সর্বস্বত্ব সংরক্ষিত। Developed by Zahidul Islam</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
