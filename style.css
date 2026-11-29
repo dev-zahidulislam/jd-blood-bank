@@ -1121,6 +1121,16 @@ body {
 @media (max-width: 992px) {
     .hero-grid {
         grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .hero-desc {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-actions {
+        justify-content: center;
     }
 
     .blood-grid {
@@ -1147,9 +1157,10 @@ body {
         right: 0;
         background: #fff;
         flex-direction: column;
-        align-items: stretch;
-        padding: 18px 20px;
-        gap: 12px;
+        align-items: center;
+        text-align: center;
+        padding: 20px;
+        gap: 14px;
         border-bottom: 1px solid var(--border);
         box-shadow: var(--shadow-md);
     }
@@ -1158,13 +1169,174 @@ body {
         display: flex;
     }
 
+    .nav-links a {
+        width: 100%;
+        text-align: center;
+    }
+
+    .nav-links a:not(.nav-cta)::after {
+        display: none;
+    }
+
     .nav-links a.nav-cta {
         text-align: center;
+    }
+
+    .section {
+        padding: 52px 0;
+    }
+
+    .hero {
+        padding: 46px 0 42px;
+        text-align: center;
+    }
+
+    .hero-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .hero-actions {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero-stats-card {
+        text-align: center;
+    }
+
+    .stat-top-row {
+        justify-content: center;
+    }
+
+    .area-stat-item,
+    .stat-note {
+        text-align: center;
+    }
+
+    .section-head {
+        margin-left: auto;
+        margin-right: auto;
+        text-align: center;
+    }
+
+    .back-btn {
+        display: block;
+        text-align: center;
+    }
+
+    .group-page-header {
+        flex-direction: column;
+        text-align: center;
+        justify-content: center;
+    }
+
+    .disclaimer-banner {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .blood-card {
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .blood-card-top {
+        justify-content: center;
+        gap: 10px;
+        width: 100%;
+    }
+
+    .donor-card {
+        text-align: center;
+        align-items: center;
+    }
+
+    .donor-card-top {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .donor-card-footer {
+        width: 100%;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .step-card {
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .safety-box {
+        border-left: 1px solid #fecaca;
+        border-top: 5px solid var(--primary);
+        text-align: center;
+    }
+
+    .safety-box ul {
+        padding-left: 0;
+        list-style-position: inside;
+    }
+
+    .cta-wrap {
+        flex-direction: column;
+        text-align: center;
+        justify-content: center;
+    }
+
+    .cta-wrap .btn {
+        width: 100%;
+    }
+
+    .footer-grid {
+        text-align: center;
+    }
+
+    .form-card {
+        text-align: center;
+    }
+
+    .form-group label {
+        text-align: center;
+    }
+
+    .form-group input,
+    .form-group select {
+        text-align: center;
+    }
+
+    .consent-check {
+        text-align: left;
     }
 }
 
 @media (max-width: 640px) {
-    .blood-grid,
+    .blood-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .blood-card {
+        padding: 18px 12px;
+    }
+
+    .blood-card strong {
+        font-size: 17.5px;
+    }
+
+    .blood-card span.sub-label {
+        font-size: 12.5px;
+    }
+
     .donor-grid,
     .steps-grid,
     .form-row,
